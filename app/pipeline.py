@@ -79,9 +79,7 @@ async def check_answer(
         raise _first_error(group_error) from group_error
 
     usage = extract_usage + index_usage + verify_usage
-    warnings = (
-        [f"Only the first {settings.max_claims} claims were checked."] if truncated else []
-    )
+    warnings = [f"Only the first {settings.max_claims} claims were checked."] if truncated else []
     counts = Counter(v.label for v in verdicts)
     return CheckResponse(
         score=Score(

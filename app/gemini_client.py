@@ -65,9 +65,7 @@ class GeminiError(Exception):
 class LLMClient(Protocol):
     """What the pipeline depends on. Tests supply a fake."""
 
-    async def generate_json(
-        self, prompt: str, system: str, schema: type[T]
-    ) -> tuple[T, Usage]: ...
+    async def generate_json(self, prompt: str, system: str, schema: type[T]) -> tuple[T, Usage]: ...
 
     async def generate_text(self, prompt: str, system: str) -> tuple[str, Usage]: ...
 
@@ -134,7 +132,10 @@ class GeminiClient:
             # Log type and status only: SDK messages can echo request content.
             logger.warning(
                 "Gemini call failed (attempt %d/%d): %s status=%s",
-                attempt, attempts, type(cause).__name__, _status_of(cause),
+                attempt,
+                attempts,
+                type(cause).__name__,
+                _status_of(cause),
             )
             if not retry or attempt == attempts:
                 raise GeminiError(kind, type(cause).__name__) from cause
