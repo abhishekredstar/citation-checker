@@ -31,6 +31,14 @@
       </section>
 
       <form id="form" novalidate>
+        <div class="picker">
+          <label for="example">Try an example</label>
+          <select id="example">
+            <option value="">My own text</option>
+          </select>
+          <p class="hint" id="tip"></p>
+        </div>
+
         <div class="field">
           <div class="label-row">
             <label for="answer">AI answer</label>
@@ -54,7 +62,6 @@
         <div class="actions">
           <button type="submit" class="primary" id="submit">Check this answer</button>
           <button type="button" class="quiet" id="clear">Clear and use my own</button>
-          <button type="button" class="quiet" id="restore" hidden>Load the example</button>
         </div>
         <p class="privacy">
           Text is sent to Google's Gemini API, and on its free tier Google may use it to improve its

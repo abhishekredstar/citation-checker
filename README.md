@@ -6,6 +6,8 @@
 
 ![An AI answer with each claim highlighted as supported, partly supported or unsupported, next to the evidence for the selected claim](docs/result-desktop.jpg)
 
+The page comes with **20 examples, from easy to hard**. They include a wrong number, swapped facts from two products, a plan reported as done, double negatives, and a source that tries to trick the AI. Each has a saved result from a real run, and can be run again live.
+
 ## The problem
 
 Chatbots, AI search and support assistants often cite sources that do not say what the answer claims. The answer looks trustworthy because it has a citation, so nobody checks.
@@ -22,7 +24,7 @@ In the example above, a support assistant says headphones can be returned within
 | **Cost** | $0.56 (about ₹52) per 1,000 claims verified |
 | **Speed** | 1.8 s per claim on average, 2.2 s at p95. A full check of 8 claims took 4.6 s |
 | **Stack** | Python, FastAPI, Google Gemini (`google-genai`), NumPy, plain HTML/CSS/JS, Docker, GitHub Actions |
-| **Tests** | 111 tests that run without an API key |
+| **Tests** | 132 tests that run without an API key |
 
 There is no hosted demo at the moment. [Running it with Docker](#run-it) takes two commands and a free Gemini key.
 
@@ -66,7 +68,7 @@ Extraction and source embedding run at the same time, and claims are verified in
 }
 ```
 
-This is real output. The full result is in [`app/static/example.json`](app/static/example.json).
+This is real output. The full result is in [`app/static/examples.json`](app/static/examples.json).
 
 </details>
 
@@ -147,7 +149,7 @@ Every prediction is in [`results/test/`](results/test), so the numbers can be ch
 ## Cost and speed
 
 - **Verification:** $0.56 (₹52) per 1,000 claims, including embeddings. This uses token counts from the API and paid prices of $0.30 per million input tokens, $2.50 per million output tokens and $0.20 per million embedding tokens. One dollar was about ₹93.
-- **A full check:** the example, with 8 claims and two short sources, cost $0.0039 and took 4.6 s, including claim extraction.
+- **A full check:** the first example, with 8 claims and two short sources, cost $0.0039 and took 4.6 s, including claim extraction.
 - **Latency:** 1.8 s per claim on average and 2.2 s at p95, not counting about 0.7 s to embed each set of sources once. It was measured on the free tier, from one laptop.
 
 ## Limits
@@ -228,5 +230,5 @@ app/
 data/                test set, dev set and review checklist
 scripts/             evaluation and helper scripts
 results/             predictions and metrics
-tests/               111 tests
+tests/               132 tests
 ```

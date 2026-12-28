@@ -117,6 +117,18 @@ form {
   min-width: 0;
 }
 
+.picker {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: auto minmax(0, 26rem) minmax(0, 1fr);
+  gap: 0.4rem 0.9rem;
+  align-items: center;
+}
+
+.picker .hint {
+  margin: 0;
+}
+
 .label-row {
   display: flex;
   justify-content: space-between;
@@ -141,6 +153,7 @@ label,
 }
 
 textarea,
+select,
 input {
   display: block;
   width: 100%;
@@ -150,6 +163,10 @@ input {
   background: var(--sheet);
   color: var(--ink);
   font: inherit;
+}
+
+select {
+  min-height: 2.75rem;
 }
 
 textarea {
@@ -469,6 +486,7 @@ blockquote {
 
 @media (max-width: 48rem) {
   form,
+  .picker,
   .reading {
     grid-template-columns: minmax(0, 1fr);
   }

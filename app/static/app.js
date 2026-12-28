@@ -9,7 +9,7 @@ const SEVERITY = ["supported", "partially_supported", "unsupported"];
 
 const $ = (id) => document.getElementById(id);
 let limits = { max_answer_chars: 5000, max_source_chars: 40000, max_sources: 5 };
-let example = null;
+let examples = [];
 let current = null;
 
 /** Build an element. Text always goes in as text, never as HTML. */
@@ -65,10 +65,27 @@ function fillForm({ answer, sources }) {
   refresh();
 }
 
-function isExample(input) {
-  if (!example) return false;
-  const { answer, sources } = example;
-  return JSON.stringify(input) === JSON.stringify({ answer, sources });
+/** The example that is in the form, or undefined if the text was changed. */
+function currentExample(input) {
+  const key = JSON.stringify(input);
+  return examples.find(({ answer, sources }) => JSON.stringify({ answer, sources }) === key);
+}
+
+function listExamples() {
+  const groups = new Map();
+  examples.forEach((example, i) => {
+    if (!groups.has(example.level)) {
+      groups.set(example.level, el("optgroup", { label: example.level }));
+    }
+    const option = el("option", { value: String(i), text: `${i + 1}. ${example.title}` });
+    groups.get(example.level).append(option);
+  });
+  $("example").append(...groups.values());
+}
+
+function resetResults() {
+  $("results").hidden = true;
+  showError("");
 }
 
 function showCount(node, used, max) {
@@ -83,7 +100,9 @@ function refresh() {
   showCount($("source-count"), used, limits.max_source_chars);
   const full = document.querySelectorAll(".source").length >= limits.max_sources;
   $("add-text").disabled = $("add-url").disabled = full;
-  $("restore").hidden = !example || isExample(input);
+  const example = currentExample(input);
+  $("example").value = example ? String(examples.indexOf(example)) : "";
+  $("tip").textContent = example?.tip ?? "";
 }
 
 /* Checking */
@@ -118,8 +137,9 @@ async function check({ live = false } = {}) {
     showError("Add an answer and at least one source.");
     return;
   }
-  if (!live && example?.result && isExample(input)) {
-    render(input.answer, example.result, { saved: true });
+  const saved = currentExample(input)?.result;
+  if (!live && saved) {
+    render(input.answer, saved, { saved: true });
     return;
   }
   $("submit").disabled = true;
@@ -182,7 +202,7 @@ function renderNotes(meta, saved) {
   if (saved) {
     const rerun = el("button", { type: "button", className: "quiet", text: "Run it live" });
     rerun.addEventListener("click", () => check({ live: true }));
-    const text = "This is a saved result from a real run of the example.";
+    const text = "This is a saved result from a real run of this example.";
     notes.push(el("div", { className: "note" }, el("span", { text }), rerun));
   }
   $("notes").replaceChildren(...notes);
@@ -275,16 +295,21 @@ async function start() {
   $("form").addEventListener("input", refresh);
   $("add-text").addEventListener("click", () => addSource().focus());
   $("add-url").addEventListener("click", () => addSource({ type: "url" }).focus());
-  $("clear").addEventListener("click", () => {
+  const startBlank = () => {
     fillForm({ answer: "", sources: [{}] });
-    $("results").hidden = true;
-    showError("");
+    resetResults();
     $("answer").focus();
+  };
+  $("clear").addEventListener("click", startBlank);
+  $("example").addEventListener("change", (event) => {
+    const chosen = examples[Number(event.target.value)];
+    if (event.target.value === "" || !chosen) return startBlank();
+    fillForm(chosen);
+    resetResults();
   });
-  $("restore").addEventListener("click", () => fillForm(example));
 
   const load = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [config, sample] = await Promise.all([load("/api/config"), load("/static/example.json")]);
+  const [config, saved] = await Promise.all([load("/api/config"), load("/static/examples.json")]);
   if (config) {
     limits = config;
     if (config.github_url) {
@@ -292,8 +317,9 @@ async function start() {
       $("github").hidden = false;
     }
   }
-  example = sample;
-  fillForm(example ?? { answer: "", sources: [{}] });
+  examples = saved ?? [];
+  listExamples();
+  fillForm(examples[0] ?? { answer: "", sources: [{}] });
 }
 
 start();
