@@ -213,7 +213,7 @@ def _embedding_tokens(response, texts: list[str]) -> int:
     return sum(len(t) for t in texts) // 4
 
 
-def parse_json(text: str, schema: type[T]) -> T:
+def parse_json[M: BaseModel](text: str, schema: type[M]) -> M:
     """Validate model output. Schema mode makes failures rare, but truncation can still happen."""
     cleaned = text.strip()
     if cleaned.startswith("```"):

@@ -47,7 +47,8 @@ def test_parse_json_invalid_raises_one_error_type(bad):
 
 
 async def test_retries_then_succeeds_and_counts_thinking_as_output():
-    create = AsyncMock(side_effect=[StatusError(503), StatusError(429), interaction('{"name":"x"}')])
+    replies = [StatusError(503), StatusError(429), interaction('{"name":"x"}')]
+    create = AsyncMock(side_effect=replies)
     item, usage = await make_client(create=create).generate_json("p", "s", Item)
     assert item.name == "x"
     assert usage == Usage(input_tokens=10, output_tokens=7)
