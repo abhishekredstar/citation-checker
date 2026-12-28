@@ -39,13 +39,19 @@ class Settings(BaseSettings):
     max_source_chars: int = 40_000
     max_sources: int = 5
     max_claims: int = 15
+    check_timeout_s: float = 90.0
+
+    # URL fetching
+    fetch_timeout_s: float = 10.0
+    fetch_max_bytes: int = 2_000_000
+    fetch_max_redirects: int = 3
 
     # Abuse protection
     rate_limit_per_minute: int = 10
     daily_check_limit: int = 200
-    # Number of reverse proxies in front of the app that append to X-Forwarded-For.
-    # 0 means "ignore the header", which is right for local use.
-    trusted_proxy_hops: int = 0
+    # Header holding the visitor's IP, set by the hosting proxy. Leave empty when there is no
+    # proxy: a client could forge the header and dodge the limit.
+    client_ip_header: str = ""
 
     # Result cache
     cache_size: int = 256

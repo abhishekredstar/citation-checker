@@ -2,8 +2,10 @@
 
 import re
 
-_EQUIVALENT = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
-                             "\u2013": "-", "\u2014": "-", "\u2011": "-", "\u00a0": " "})  # fmt: skip
+_EQUIVALENT = str.maketrans(
+    "\u2018\u2019\u201c\u201d\u2011\u2013\u2014\u00a0",  # curly quotes, dashes, hard space
+    "''\"\"--- ",
+)
 
 
 def find_span(needle: str, haystack: str) -> tuple[int, int] | None:

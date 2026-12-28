@@ -74,7 +74,7 @@ class Meta(BaseModel):
     embedding_tokens: int
     cost_usd: float
     cached: bool = False
-    claims_truncated: bool = False
+    warnings: list[str] = []
 
 
 class CheckResponse(BaseModel):

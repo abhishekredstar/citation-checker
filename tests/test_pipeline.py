@@ -15,7 +15,7 @@ DOCS = [
 
 
 def judge(prompt):
-    if "refund" in prompt.lower():
+    if "refund" in prompt.split("<claim>")[1].lower():
         return Verdict(
             label=Label.SUPPORTED, evidence_quote="within 30 days", explanation="Stated."
         )
