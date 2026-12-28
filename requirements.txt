@@ -1,0 +1,9 @@
+google-genai==3.12.0
+fastapi==0.169.1
+uvicorn==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.5
+numpy==2.5.5
+httpx==0.29.0
+trafilatura==2.4.0
