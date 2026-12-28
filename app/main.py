@@ -31,10 +31,12 @@ GEMINI_MESSAGES = {
     ErrorKind.BAD_REQUEST: (502, "Gemini could not process this text. Try a shorter input."),
 }
 
-SECURITY_HEADERS = {
+RESPONSE_HEADERS = {
     "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'none'",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
+    # Browsers may keep a copy but must check for a newer one, so updates show up at once.
+    "Cache-Control": "no-cache",
 }
 
 
@@ -96,7 +98,7 @@ def create_app(settings: Settings | None = None, client: LLMClient | None = None
                 return _error(ApiError(413, "too_large", "That input is too long."))
         response = await call_next(request)
         if request.url.path not in ("/docs", "/redoc"):  # these load scripts from a CDN
-            response.headers.update(SECURITY_HEADERS)
+            response.headers.update(RESPONSE_HEADERS)
         return response
 
     @app.get("/health")

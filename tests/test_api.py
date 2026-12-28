@@ -105,3 +105,12 @@ def test_unexpected_errors_do_not_leak_details():
 def test_private_url_source_is_rejected():
     body = {"answer": "a", "sources": [{"type": "url", "content": "http://127.0.0.1/"}]}
     assert error(make().post("/api/check", json=body)) == (422, "fetch_failed")
+
+
+@pytest.mark.parametrize("path", ["/", "/static/app.js", "/static/examples.json"])
+def test_browsers_must_check_for_updates(path):
+    api = make()
+    first = api.get(path)
+    assert first.headers["cache-control"] == "no-cache"
+    unchanged = api.get(path, headers={"If-None-Match": first.headers["etag"]})
+    assert unchanged.status_code == (200 if path == "/" else 304)

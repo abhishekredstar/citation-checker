@@ -28,7 +28,7 @@ In the example above, a support assistant says headphones can be returned within
 | **Cost** | $0.56 (about ₹52) per 1,000 claims verified |
 | **Speed** | 1.8 s per claim on average, 2.2 s at p95. A full check of 8 claims took 4.6 s |
 | **Stack** | Python, FastAPI, Google Gemini (`google-genai`), NumPy, plain HTML/CSS/JS, Docker, GitHub Actions |
-| **Tests** | 132 tests that run without an API key |
+| **Tests** | 135 tests that run without an API key |
 
 You can also [run it yourself with Docker](#run-it), using a free Gemini key.
 
@@ -234,5 +234,5 @@ app/
 data/                test set, dev set and review checklist
 scripts/             evaluation and helper scripts
 results/             predictions and metrics
-tests/               132 tests
+tests/               135 tests
 ```
