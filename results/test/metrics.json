@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "date": "2026-12-28",
+    "model": "gemini-3.5-flash-lite",
+    "thinking_level": "minimal",
+    "embedding_model": "gemini-embedding-2",
+    "chunk_words": 150,
+    "top_k": 4,
+    "n": 100,
+    "reviewed": 0,
+    "inr_per_usd": 93.0
+  },
+  "results": {
+    "baseline": {
+      "n": 100,
+      "accuracy": 0.81,
+      "accuracy_ci95": [
+        0.7222097592919214,
+        0.8748534600729574
+      ],
+      "macro_f1": 0.7653596789132449,
+      "per_label": {
+        "supported": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count": 40
+        },
+        "partially_supported": {
+          "precision": 1.0,
+          "recall": 0.36666666666666664,
+          "f1": 0.5365853658536585,
+          "count": 30
+        },
+        "unsupported": {
+          "precision": 0.6122448979591837,
+          "recall": 1.0,
+          "f1": 0.759493670886076,
+          "count": 30
+        }
+      },
+      "confusion_matrix": {
+        "supported": {
+          "supported": 40,
+          "partially_supported": 0,
+          "unsupported": 0,
+          "invalid": 0
+        },
+        "partially_supported": {
+          "supported": 0,
+          "partially_supported": 11,
+          "unsupported": 19,
+          "invalid": 0
+        },
+        "unsupported": {
+          "supported": 0,
+          "partially_supported": 0,
+          "unsupported": 30,
+          "invalid": 0
+        }
+      },
+      "accuracy_by_category": {
+        "mixed_sources": 0.6875,
+        "overstated": 0.42857142857142855,
+        "plain": 0.875,
+        "wrong_date": 1.0,
+        "wrong_number": 1.0,
+        "wrong_source": 1.0
+      },
+      "latency_s": {
+        "mean": 1.08558,
+        "p50": 1.117,
+        "p95": 1.425
+      },
+      "tokens": {
+        "input": 92385,
+        "output": 8665,
+        "embedding": 0
+      },
+      "cost_usd_per_1000_claims": 0.49378
+    },
+    "no_retrieval": {
+      "n": 100,
+      "accuracy": 0.83,
+      "accuracy_ci95": [
+        0.7445181876635703,
+        0.8910652394022684
+      ],
+      "macro_f1": 0.7946239806704923,
+      "per_label": {
+        "supported": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count": 40
+        },
+        "partially_supported": {
+          "precision": 1.0,
+          "recall": 0.43333333333333335,
+          "f1": 0.6046511627906976,
+          "count": 30
+        },
+        "unsupported": {
+          "precision": 0.6382978723404256,
+          "recall": 1.0,
+          "f1": 0.7792207792207793,
+          "count": 30
+        }
+      },
+      "confusion_matrix": {
+        "supported": {
+          "supported": 40,
+          "partially_supported": 0,
+          "unsupported": 0,
+          "invalid": 0
+        },
+        "partially_supported": {
+          "supported": 0,
+          "partially_supported": 13,
+          "unsupported": 17,
+          "invalid": 0
+        },
+        "unsupported": {
+          "supported": 0,
+          "partially_supported": 0,
+          "unsupported": 30,
+          "invalid": 0
+        }
+      },
+      "accuracy_by_category": {
+        "mixed_sources": 0.5625,
+        "overstated": 0.5714285714285714,
+        "plain": 0.9166666666666666,
+        "wrong_date": 1.0,
+        "wrong_number": 1.0,
+        "wrong_source": 1.0
+      },
+      "latency_s": {
+        "mean": 1.1408,
+        "p50": 1.16,
+        "p95": 1.438
+      },
+      "tokens": {
+        "input": 119785,
+        "output": 7934,
+        "embedding": 0
+      },
+      "cost_usd_per_1000_claims": 0.557705,
+      "quotes_found_in_source": 0.9782608695652174
+    },
+    "full": {
+      "n": 100,
+      "accuracy": 0.84,
+      "accuracy_ci95": [
+        0.7557955544110557,
+        0.8990479765052628
+      ],
+      "macro_f1": 0.8086124401913876,
+      "per_label": {
+        "supported": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "count": 40
+        },
+        "partially_supported": {
+          "precision": 1.0,
+          "recall": 0.4666666666666667,
+          "f1": 0.6363636363636364,
+          "count": 30
+        },
+        "unsupported": {
+          "precision": 0.6521739130434783,
+          "recall": 1.0,
+          "f1": 0.7894736842105263,
+          "count": 30
+        }
+      },
+      "confusion_matrix": {
+        "supported": {
+          "supported": 40,
+          "partially_supported": 0,
+          "unsupported": 0,
+          "invalid": 0
+        },
+        "partially_supported": {
+          "supported": 0,
+          "partially_supported": 14,
+          "unsupported": 16,
+          "invalid": 0
+        },
+        "unsupported": {
+          "supported": 0,
+          "partially_supported": 0,
+          "unsupported": 30,
+          "invalid": 0
+        }
+      },
+      "accuracy_by_category": {
+        "mixed_sources": 0.5625,
+        "overstated": 0.5,
+        "plain": 0.9583333333333334,
+        "wrong_date": 1.0,
+        "wrong_number": 1.0,
+        "wrong_source": 1.0
+      },
+      "latency_s": {
+        "mean": 1.83528,
+        "p50": 1.646,
+        "p95": 2.178
+      },
+      "tokens": {
+        "input": 109944,
+        "output": 7702,
+        "embedding": 20793
+      },
+      "cost_usd_per_1000_claims": 0.563968,
+      "quotes_found_in_source": 0.9888888888888889,
+      "index_build_s_mean": 0.6847494136658497
+    }
+  }
+}
