@@ -292,7 +292,11 @@ async function start() {
     event.preventDefault();
     check();
   });
-  $("form").addEventListener("input", refresh);
+  $("form").addEventListener("input", (event) => {
+    // The menu fires "input" before "change". Refreshing here would reset it to match the old
+    // text, and the visitor's choice would be lost.
+    if (event.target !== $("example")) refresh();
+  });
   $("add-text").addEventListener("click", () => addSource().focus());
   $("add-url").addEventListener("click", () => addSource({ type: "url" }).focus());
   const startBlank = () => {
