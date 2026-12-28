@@ -296,7 +296,7 @@ async def main() -> None:
     parser.add_argument("--concurrency", type=int, default=8)
     parser.add_argument("--rpm", type=float, help="requests per minute, for small quotas")
     parser.add_argument("--resume", action="store_true")
-    parser.add_argument("--inr", type=float, default=90.0, help="rupees per US dollar")
+    parser.add_argument("--inr", type=float, default=93.0, help="rupees per US dollar")
     args = parser.parse_args()
 
     # The client's own concurrency gate must not add queueing time to the measured latency.
