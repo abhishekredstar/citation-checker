@@ -1,0 +1,16 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: citation-checker
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      # Render asks for this value when you create the service. Never write it here.
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GITHUB_URL
+        sync: false
+      # Render sits behind Cloudflare, which sets this header itself, so visitors cannot forge it.
+      - key: CLIENT_IP_HEADER
+        value: CF-Connecting-IP
