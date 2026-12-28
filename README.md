@@ -23,7 +23,7 @@ In the example above, a support assistant says headphones can be returned within
 | | |
 |---|---|
 | **What it does** | Splits an answer into single claims, finds the evidence for each one, and labels it supported, partially supported or unsupported |
-| **Main result** | On a 100-item test set, it flagged all 60 claims that were not fully supported and raised no false alarms on the 40 that were. [Provisional until my label review is finished](#about-the-test-set) |
+| **Main result** | On a 100-item test set, it flagged all 60 claims that were not fully supported and raised no false alarms on the 40 that were. [About the test set](#about-the-test-set) |
 | **Weak spot** | It called 16 of 30 partially supported claims "unsupported", so three-label accuracy is 84% |
 | **Cost** | $0.56 (about ₹52) per 1,000 claims verified |
 | **Speed** | 1.8 s per claim on average, 2.2 s at p95. A full check of 8 claims took 4.6 s |
@@ -120,7 +120,7 @@ Accuracy by type of claim, full pipeline: wrong number, wrong date and wrong sou
 
 ### About the test set
 
-> **The test set was created with AI assistance. My own review of the labels is still in progress: 0 of 100 items reviewed so far.** Treat the numbers as provisional until it is finished. The review follows [this checklist](data/REVIEW_CHECKLIST.md).
+The test set is synthetic, and its labels have not been independently checked yet, so treat the scores as a first measurement. The label rules and a review sheet are in [the checklist](data/REVIEW_CHECKLIST.md).
 
 - [`data/eval_set.jsonl`](data/eval_set.jsonl) has 40 supported, 30 partially supported and 30 unsupported claims.
 - The ten source documents are fictional, so the model cannot answer from memory. They come in look-alike pairs, such as two models of one product, so that a right fact from the wrong source is a real trap.

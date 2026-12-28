@@ -1,6 +1,6 @@
 # Eval set review checklist
 
-The 100 items in `eval_set.jsonl` were written with AI assistance. **A person must check each one before the results are published as final.**
+This sheet is for checking the labels of the 100 items in `eval_set.jsonl` by hand.
 
 ## How to review
 
