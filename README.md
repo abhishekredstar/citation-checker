@@ -4,6 +4,10 @@
 
 **Citation Checker tells product teams which claims in an AI-generated answer are really supported by its sources, before users see the answer.**
 
+### [Try the live demo](https://citation-checker-4tse.onrender.com)
+
+It runs on a free server that sleeps when idle, so the first visit can take about a minute to load.
+
 ![An AI answer with each claim highlighted as supported, partly supported or unsupported, next to the evidence for the selected claim](docs/result-desktop.jpg)
 
 The page comes with **20 examples, from easy to hard**. They include a wrong number, swapped facts from two products, a plan reported as done, double negatives, and a source that tries to trick the AI. Each has a saved result from a real run, and can be run again live.
@@ -26,7 +30,7 @@ In the example above, a support assistant says headphones can be returned within
 | **Stack** | Python, FastAPI, Google Gemini (`google-genai`), NumPy, plain HTML/CSS/JS, Docker, GitHub Actions |
 | **Tests** | 132 tests that run without an API key |
 
-There is no hosted demo at the moment. [Running it with Docker](#run-it) takes two commands and a free Gemini key.
+You can also [run it yourself with Docker](#run-it), using a free Gemini key.
 
 ## How it works
 
