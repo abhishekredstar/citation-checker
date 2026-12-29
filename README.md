@@ -8,7 +8,7 @@
 
 It runs on a free server that sleeps when idle, so the first visit can take about a minute to load.
 
-![An AI answer with each claim highlighted as supported, partly supported or unsupported, next to the evidence for the selected claim](docs/result-desktop.jpg)
+![An AI answer with each claim highlighted as supported, partly supported or unsupported, with a line from the selected claim to the sentence in the source that proves it](docs/result-desktop.jpg)
 
 The page comes with **20 examples, from easy to hard**. They include a wrong number, swapped facts from two products, a plan reported as done, double negatives, and a source that tries to trick the AI. Each has a saved result from a real run, and can be run again live.
 
@@ -146,7 +146,7 @@ Every prediction is in [`results/test/`](results/test), so the numbers can be ch
 - **Errors:** retries with backoff and jitter, one internal error type for the SDK's two error families, and a clear message in the interface.
 - **Safe URL fetching:** each address and redirect is checked, private addresses are refused, and the connection goes to the exact IP that was checked. This stops visitors from using the server to reach internal systems.
 - **Privacy:** Gemini's Interactions API stores requests by default, so it is called with `store=False`. The API key is never logged.
-- **Accessibility:** labels differ by underline style as well as colour, highlights work from the keyboard, and the page supports dark mode and phones.
+- **Accessibility:** labels differ by underline style as well as colour, highlights work from the keyboard, animations are off for visitors who ask for reduced motion, and the page supports dark mode and phones.
 
 <img src="docs/result-mobile.jpg" alt="The same result on a phone, with the evidence in a panel at the bottom" width="260">
 
